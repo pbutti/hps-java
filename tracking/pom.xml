@@ -54,6 +54,12 @@
       <groupId>org.lcsim</groupId>
       <artifactId>lcsim-tracking</artifactId>
     </dependency>
+    <!-- JSON parsing in the SVT geometry export tests (version managed in the parent pom) -->
+    <dependency>
+      <groupId>org.json</groupId>
+      <artifactId>json</artifactId>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
 
 </project>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lcsim xmlns:xs="http://www.w3.org/2001/XMLSchema-instance" xs:noNamespaceSchemaLocation="http://www.lcsim.org/schemas/lcsim/1.0/lcsim.xsd">
+    <!-- Export SVT geometry (+ field samples + local hit reference) for hps-acts.
+         Variables: outputBase (path prefix), nHitEvents. -->
+    <execute>
+        <driver name="RawTrackerHitSensorSetup"/>
+        <driver name="SvtGeometryExport"/>
+    </execute>
+    <drivers>
+        <driver name="RawTrackerHitSensorSetup" type="org.lcsim.recon.tracking.digitization.sisim.config.RawTrackerHitSensorSetup">
+            <readoutCollections>SVTRawTrackerHits</readoutCollections>
+        </driver>
+        <driver name="SvtGeometryExport" type="org.hps.recon.tracking.acts.SvtGeometryExportDriver">
+            <outputFile>${outputBase}_geometry.json</outputFile>
+            <fieldOutputFile>${outputBase}_field.txt</fieldOutputFile>
+            <hitOutputFile>${outputBase}_hits.jsonl</hitOutputFile>
+            <nHitEvents>${nHitEvents}</nHitEvents>
+        </driver>
+    </drivers>
+</lcsim>
